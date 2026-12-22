@@ -4,5 +4,5 @@
 
 ## 1. Workflows
 
-To create a GitHub workflow you need a folder called `/github/workflow`
+To create a GitHub workflow you need a folder called `.github/workflow`
 

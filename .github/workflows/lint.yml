@@ -9,7 +9,9 @@ on:
 jobs:
   code:
     runs-on: ubuntu-latest
-    
     steps:
       - name: Checkout/Clone the code
-        uses: actions/checkout@v4 
+        # We can use fir here "run: git cloneourgithuburl. But we are not using this because it will seem like dert. Like the below defined line."
+        # run: git clonehttps://github.com/rajputshivam6380/github-actions-practice/edit/main/.github/workflows/lint.yml
+        # this step will automatically clone the code of the current branch into the runner
+        uses: actions/checkout@v7

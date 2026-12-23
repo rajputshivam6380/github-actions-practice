@@ -15,3 +15,6 @@ jobs:
         # run: git clonehttps://github.com/rajputshivam6380/github-actions-practice/edit/main/.github/workflows/lint.yml
         # this step will automatically clone the code of the current branch into the runner
         uses: actions/checkout@v7
+      #this step will install the linting tool
+      - name: Install Linter
+        run: pip install ruff

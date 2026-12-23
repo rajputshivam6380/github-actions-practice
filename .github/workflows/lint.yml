@@ -1,23 +1,33 @@
-# What is the goal of this workflow
-name: Auto Linter
 
+# What is the goal of this workflow?
+name: Auto Linter
 
 on:
   push:
-    paths: "*.py"
+    paths:
+      - "*.py"
 
 jobs:
   code-linting:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout/Clone the code
-        # We can use fir here "run: git cloneourgithuburl. But we are not using this because it will seem like dert. Like the below defined line."
-        # run: git clonehttps://github.com/rajputshivam6380/github-actions-practice/edit/main/.github/workflows/lint.yml
-        # this step will automatically clone the code of the current branch into the runner
+       # We can use fir here "run: git cloneourgithuburl. But we are not using this because it will seem like dert. Like the below defined line."
+       # run: git clonehttps://github.com/rajputshivam6380/github-actions-practice/edit/main/.github/workflows/lint.yml
         uses: actions/checkout@v7
-      #this step will install the linting tool
+
+      
+      # This step will install python
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+
+      # Install the linting tool
       - name: Install Linter
         run: pip install ruff
-      # This tesp will run the linter
+
+      # Run the linter
       - name: Check the file for linting
         run: ruff check .

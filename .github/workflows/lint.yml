@@ -7,7 +7,7 @@ on:
     paths: "*.py"
 
 jobs:
-  code:
+  code-linting:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout/Clone the code
@@ -18,3 +18,6 @@ jobs:
       #this step will install the linting tool
       - name: Install Linter
         run: pip install ruff
+      # This tesp will run the linter
+      - name: Check the file for linting
+        run: runn check .

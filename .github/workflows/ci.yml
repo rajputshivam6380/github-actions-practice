@@ -1,4 +1,4 @@
-# Goal: Build the docker and push it to docker hub
+# Goal: Build the docker and push it to docker hub, after linting the code. 
 
 name: CI
 on:
@@ -6,7 +6,25 @@ on:
     branches: [main]
 
 jobs:
+  code-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install Linter
+        run: pip install ruff
+
+      - name: Check Python Code
+        run: ruff check .
+        
   build-and-push:
+    needs: [code-lint]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code

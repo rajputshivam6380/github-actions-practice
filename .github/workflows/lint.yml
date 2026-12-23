@@ -1,0 +1,15 @@
+# What is the goal of this workflow
+name: Auto Linter
+
+
+on:
+  push:
+    paths: "*.py"
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout/Clone the code
+        uses: actions/checkout@v4 

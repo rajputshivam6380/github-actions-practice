@@ -20,4 +20,4 @@ jobs:
         run: pip install ruff
       # This tesp will run the linter
       - name: Check the file for linting
-        run: runn check .
+        run: ruff check .
